@@ -1,4 +1,4 @@
-# AgroSIS <img src="https://snipboard.io/8BDJOT.jpg" width="10%" height="00%" align="right" valign="middle"/>
+# AgroSIS <img src="https://snipboard.io/hx1EFs.jpg" width="10%" height="00%" align="right" valign="middle"/>
 Prototype of an agricultural ERP system
 
 <div align="center">
