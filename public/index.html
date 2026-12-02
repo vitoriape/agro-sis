@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estância</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script>
+    try { const t = localStorage.getItem('estancia-tema'); if (t) document.documentElement.dataset.theme = t; } catch {}
+  </script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+  <div class="layout">
+    <aside class="lateral" id="lateral" aria-label="Navegação principal">
+      <div class="marca">
+        <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><use href="#i-marca"/></svg>
+        <div><strong>Estância</strong><span id="empresa">ERP agropecuário</span></div>
+      </div>
+      <nav>
+        <a href="#/painel" data-rota="painel"><svg><use href="#i-painel"/></svg>Painel</a>
+        <a href="#/rebanho" data-rota="rebanho"><svg><use href="#i-boi"/></svg>Rebanho</a>
+        <a href="#/manejos" data-rota="manejos"><svg><use href="#i-manejo"/></svg>Manejos</a>
+        <a href="#/reproducao" data-rota="reproducao"><svg><use href="#i-repro"/></svg>Reprodução</a>
+        <a href="#/vendas" data-rota="vendas"><svg><use href="#i-venda"/></svg>Vendas</a>
+        <a href="#/siapec" data-rota="siapec"><svg><use href="#i-siapec"/></svg>SIAPEC</a>
+        <a href="#/ocorrencias" data-rota="ocorrencias"><svg><use href="#i-alerta"/></svg>Ocorrências <span class="contador" id="cont-ocorrencias" hidden></span></a>
+        <a href="#/financeiro" data-rota="financeiro"><svg><use href="#i-dinheiro"/></svg>Financeiro</a>
+        <div class="sep">Cadastros</div>
+        <a href="#/cadastros/fazendas" data-rota="cadastros/fazendas"><svg><use href="#i-fazenda"/></svg>Pastos</a>
+        <a href="#/cadastros/lotes" data-rota="cadastros/lotes"><svg><use href="#i-lote"/></svg>Lotes</a>
+        <a href="#/cadastros/pessoas" data-rota="cadastros/pessoas"><svg><use href="#i-pessoa"/></svg>Pessoas</a>
+        <a href="#/configuracoes" data-rota="configuracoes"><svg><use href="#i-config"/></svg>Configurações</a>
+      </nav>
+    </aside>
+    <div class="principal">
+      <header class="topo">
+        <button class="icone menu" id="abrir-menu" aria-label="Abrir menu" aria-controls="lateral" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
+        <form class="busca" id="busca-global" role="search">
+          <svg aria-hidden="true"><use href="#i-busca"/></svg>
+          <input type="search" id="busca-input" placeholder="Buscar animal: número, brinco eletrônico, nome…  ( / )" aria-label="Buscar animal" autocomplete="off">
+          <div class="busca-resultados" id="busca-resultados" role="listbox" hidden></div>
+        </form>
+        <button class="icone" id="alternar-tema" aria-label="Alternar tema claro/escuro"><svg><use href="#i-tema"/></svg></button>
+      </header>
+      <main id="conteudo" tabindex="-1"></main>
+    </div>
+  </div>
+  <div id="toasts" aria-live="polite"></div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-marca" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#c8861b"/><path d="M7 12c2-4 4-5 6-5l-1 3h8l-1-3c2 0 4 1 6 5l-3 1v5c0 4-3 7-6 7s-6-3-6-7v-5z" fill="#2a1a0b"/><circle cx="13" cy="17" r="1.3" fill="#c8861b"/><circle cx="19" cy="17" r="1.3" fill="#c8861b"/></symbol>
+      <symbol id="i-painel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
+      <symbol id="i-boi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 6c1 2 3 3 5 3h8c2 0 4-1 5-3M7 9v6c0 3 2 5 5 5s5-2 5-5V9"/><circle cx="10" cy="13" r=".6" fill="currentColor"/><circle cx="14" cy="13" r=".6" fill="currentColor"/></symbol>
+      <symbol id="i-manejo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h13l-3-3M20 17H7l3 3"/></symbol>
+      <symbol id="i-repro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/></symbol>
+      <symbol id="i-venda" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></symbol>
+      <symbol id="i-siapec" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+      <symbol id="i-alerta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></symbol>
+      <symbol id="i-dinheiro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-fazenda" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 21V10l5-4 5 4v11M13 21h8V13l-4-3M7 21v-5h2v5"/></symbol>
+      <symbol id="i-lote" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="8" r="3"/><circle cx="17" cy="8" r="3"/><path d="M2 20c0-3 2-5 5-5s5 2 5 5M12 20c0-3 2-5 5-5s5 2 5 5"/></symbol>
+      <symbol id="i-pessoa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></symbol>
+      <symbol id="i-config" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+      <symbol id="i-busca" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+      <symbol id="i-tema" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 13A9 9 0 1111 3a7 7 0 0010 10z"/></symbol>
+      <symbol id="i-fechar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    </defs>
+  </svg>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

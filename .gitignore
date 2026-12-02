@@ -1,0 +1,23 @@
+node_modules/
+.env
+*.log
+
+# Banco de dados embarcado (recriado automaticamente)
+data/
+
+# Planilhas de origem: contêm dados reais de pessoas e da fazenda
+*.xlsx
+*.xlsm
+*.xls
+planilhas/
+
+# Custom database locations, maintenance locks and recovery backups.
+*.db
+*.db-*
+*.db.*
+*.sqlite
+*.sqlite-*
+*.sqlite.*
+*.bak
+.env.*
+!.env.example
