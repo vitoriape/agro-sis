@@ -1,8 +1,8 @@
 {
-  "name": "estancia-erp",
+  "name": "agro-sis",
   "version": "0.1.0",
   "private": true,
-  "description": "Estância — ERP agropecuário local para gestão de rebanho, manejos, reprodução, vendas e SIAPEC.",
+  "description": "AgroSIS — local livestock ERP for herd management, handling, reproduction, sales and herd-balance reconciliation.",
   "type": "module",
   "main": "src/server.js",
   "scripts": {

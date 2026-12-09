@@ -1,19 +1,11 @@
-# Changelog <img src="assets/estancia-symbol-white.svg" height="48" align="right" alt="Estância"/>
+# Changelog <img src="assets/project-icon.svg" width="48" height="48" align="right" alt="AgroSIS"/>
 
 ![Project](https://img.shields.io/badge/project-agro--sis-475569?style=flat-square&logo=github&logoColor=white) ![Version](https://img.shields.io/badge/version-0.1.0-334155?style=flat-square)
 
-<details>
-<summary><strong>Index</strong></summary>
-
-- [About](#about)
-- [0.1.0 — 2026-12-02](#010---2026-12-02)
-- [Versioning](#versioning)
-
-</details>
 
 ## About
 
-Release history for Estância, maintained in the `agro-sis` repository.
+Release history for AgroSIS, maintained in the `agro-sis` repository.
 
 ## [0.1.0] - 2026-12-02
 
@@ -39,7 +31,3 @@ Release history for Estância, maintained in the `agro-sis` repository.
 ## Versioning
 
 Use `MAJOR.MINOR.PATCH`: incompatible changes increment MAJOR, compatible features increment MINOR, and fixes increment PATCH. Keep `package.json` and this changelog aligned. Use Conventional Commits and date releases in `America/Sao_Paulo`.
-
----
-
-© 2026 Estância

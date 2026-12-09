@@ -1,14 +1,16 @@
-# Estância <img src="assets/estancia-symbol-white.svg" height="48" align="right" alt="Estância"/>
+# AgroSIS <img src="assets/project-icon.svg" width="48" height="48" align="right" alt="AgroSIS"/>
 
 ![Project](https://img.shields.io/badge/project-agro--sis-475569?style=flat-square&logo=github&logoColor=white) ![Version](https://img.shields.io/badge/version-0.1.0-334155?style=flat-square) ![Node.js](https://img.shields.io/badge/Node.js-24%2B-339933?logo=nodedotjs&logoColor=white) ![Database](https://img.shields.io/badge/database-SQLite-003B57?logo=sqlite&logoColor=white) ![License](https://img.shields.io/badge/license-MIT-475569?style=flat-square)
 
+
 <details>
-<summary><strong>Index</strong></summary>
+<summary><strong>☰ Index</strong></summary>
 
 - [About](#about)
 - [Quick start](#quick-start)
 - [What it does](#what-it-does)
 - [Importing the farm spreadsheets](#importing-the-farm-spreadsheets)
+- [Reading the SIAPEC screen](#reading-the-siapec-screen)
 - [Commands](#commands)
 - [How the numbers are calculated](#how-the-numbers-are-calculated)
 - [Project structure](#project-structure)
@@ -16,6 +18,8 @@
 - [Tests](#tests)
 - [Known limitations](#known-limitations)
 - [Glossary](#glossary)
+- [Versioning](#versioning)
+- [License](#license)
 
 </details>
 
@@ -50,6 +54,8 @@ Optional settings go in a `.env` file (copy `.env.example`):
 | `PORT` | `3080` | HTTP port. The server only listens on `127.0.0.1`. |
 | `ESTANCIA_DB` | `data/estancia.db` | Path of the SQLite file |
 | `ESTANCIA_DEMO` | `1` | Load demo data when the database is empty (`0` = start empty) |
+
+The previous display name has been replaced with **AgroSIS**. Existing database files and legacy `ESTANCIA_*` settings remain compatible. `AGROSIS_DB` and `AGROSIS_DEMO` are the preferred settings for new configuration.
 
 ## What it does
 
@@ -243,7 +249,3 @@ Use `MAJOR.MINOR.PATCH`. Record delivered changes and dates in [CHANGELOG.md](CH
 ## License
 
 MIT. See [LICENSE](LICENSE).
-
----
-
-© 2026 Estância

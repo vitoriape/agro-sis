@@ -112,7 +112,7 @@ async function main() {
   const releaseLock = lockDatabase();
   const db = openDb();
   const vazio = db.value('SELECT COUNT(*) FROM fazendas') === 0;
-  if (vazio && process.env.ESTANCIA_DEMO !== '0') {
+  if (vazio && (process.env.AGROSIS_DEMO ?? process.env.ESTANCIA_DEMO) !== '0') {
     const { carregarDemo } = await import('./demo.js');
     const r = carregarDemo(db);
     console.log(`Banco novo: dados de demonstração carregados (${r.animais} animais).`);
@@ -125,7 +125,7 @@ async function main() {
     process.exit(1);
   });
   server.listen(port, '127.0.0.1', () => {
-    console.log(`Estância rodando em http://localhost:${port}`);
+    console.log(`AgroSIS rodando em http://localhost:${port}`);
     console.log(`Banco de dados: ${db.path}`);
   });
   const sair = () => {

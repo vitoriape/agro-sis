@@ -29,7 +29,7 @@ const json = (method, url, body) => fetch(base + url, {
 test('saúde, página inicial e rotas desconhecidas', async () => {
   assert.equal((await (await fetch(base + '/api/health')).json()).ok, true);
   const html = await (await fetch(base + '/')).text();
-  assert.match(html, /<title>Estância<\/title>/);
+  assert.match(html, /<title>AgroSIS<\/title>/);
   assert.equal((await fetch(base + '/api/nada')).status, 404);
   const fuga = await fetch(base + '/..%2Fsrc%2Fdb.js');
   assert.equal(fuga.status, 404, 'arquivos fora de public/ não são servidos');

@@ -303,7 +303,7 @@ export function anonimizar(db, { semente = 7, termosExtras = [], apelidos = [] }
       }
     }
     const principal = db.get('SELECT nome FROM proprietarios WHERE parceiro = 0 ORDER BY id LIMIT 1');
-    db.run("UPDATE parametros SET valor = ? WHERE chave = 'nome_empresa'", principal ? `Fazenda ${principal.nome}` : 'Estância');
+    db.run("UPDATE parametros SET valor = ? WHERE chave = 'nome_empresa'", principal ? `Fazenda ${principal.nome}` : 'AgroSIS');
     return { relatorio: rel };
   });
 }

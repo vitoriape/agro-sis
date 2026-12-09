@@ -1,11 +1,19 @@
-# Spreadsheet Import <img src="../assets/estancia-symbol-white.svg" height="48" align="right" alt="Estância"/>
+# Spreadsheet Import <img src="../assets/project-icon.svg" width="48" height="48" align="right" alt="AgroSIS"/>
 
 ![Project](https://img.shields.io/badge/project-agro--sis-475569?style=flat-square&logo=github&logoColor=white)
 
-<details>
-<summary><strong>Index</strong></summary>
 
+<details>
+<summary><strong>☰ Index</strong></summary>
+
+- [About](#about)
 - [General rules](#general-rules)
+- [`Sistema Agrop.xlsx`](#sistema-agropxlsx)
+- [`Resumo Estação.xlsx`](#resumo-estaçãoxlsx)
+- [`Resumo Manejo.xlsm`, `Suporte Manejo.xlsm`](#resumo-manejoxlsm-suporte-manejoxlsm)
+- [`Controle Saldo SIAPEC.xlsx`](#controle-saldo-siapecxlsx)
+- [`Formulário Venda.xlsx`](#formulário-vendaxlsx)
+- [Anonymization (`--anonimizar`)](#anonymization---anonimizar)
 - [Recovery](#recovery)
 
 </details>
@@ -91,7 +99,3 @@ Runs after the import, in the same transaction, from [`src/importacao/anonimizar
 ## Recovery
 
 Close the server before importing. A successful replacement keeps the previous database beside the current file as `<database>.antes-importacao-<timestamp>-<id>.bak`. If the final rename fails, the previous target is preserved. Restore a backup only while all application processes are stopped, and keep the current file separately before replacing it.
-
----
-
-© 2026 Estância

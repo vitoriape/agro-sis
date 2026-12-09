@@ -12,7 +12,7 @@ async function request(method, path, body) {
   try {
     res = await fetch(path, opts);
   } catch {
-    throw new ApiError(`O servidor do Estância não está respondendo em ${location.host}. Inicie-o com iniciar.bat ou "npm start" e recarregue a página.`);
+    throw new ApiError(`O servidor do AgroSIS não está respondendo em ${location.host}. Inicie-o com iniciar.bat ou "npm start" e recarregue a página.`);
   }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new ApiError(data.erro || `Erro ${res.status}`);

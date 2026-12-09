@@ -1,7 +1,7 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-title Estancia - ERP agropecuario
+title AgroSIS - ERP agropecuario
 
 where node >nul 2>nul
 if errorlevel 1 (
@@ -19,7 +19,7 @@ if %NODE_MAJOR% LSS 24 (
 )
 
 for /f "delims=" %%p in ('node --env-file-if-exists=.env -p "process.env.PORT || 3080"') do set "PORT=%%p"
-echo Iniciando o Estancia em http://localhost:%PORT% ...
+echo Iniciando o AgroSIS em http://localhost:%PORT% ...
 echo Para encerrar, feche esta janela ou pressione Ctrl+C.
 echo.
 start "" /b powershell -NoProfile -Command "Start-Sleep -Seconds 2; Start-Process 'http://localhost:%PORT%/'"

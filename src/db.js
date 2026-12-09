@@ -9,7 +9,7 @@ export const rootDir = path.resolve(here, '..');
 const migrationsDir = path.join(here, 'migrations');
 
 export function defaultDbPath() {
-  const configured = process.env.ESTANCIA_DB;
+  const configured = process.env.AGROSIS_DB || process.env.ESTANCIA_DB;
   if (configured) return path.resolve(rootDir, configured);
   return path.join(rootDir, 'data', 'estancia.db');
 }
@@ -34,7 +34,7 @@ export function removeDbFiles(dbPath = defaultDbPath()) {
       fs.unlinkSync(file);
     } catch (error) {
       if (error.code === 'EBUSY' || error.code === 'EPERM') {
-        console.error(`O banco ${dbPath} está em uso. Feche o servidor (Ctrl+C na janela do Estância) e tente de novo.`);
+        console.error(`O banco ${dbPath} está em uso. Feche o servidor (Ctrl+C na janela do AgroSIS) e tente de novo.`);
         process.exit(1);
       }
       throw error;
